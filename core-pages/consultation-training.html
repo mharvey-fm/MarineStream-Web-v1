@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="orange">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultation & Training - MarineStream™</title>
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/assets/marinestream_logo_white.png" as="image">
+    <link rel="preload" href="/styles/style.css" as="style">
+    <link rel="preload" href="./consultation-training.css" as="style">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon.ico">
+    <link rel="manifest" href="/assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Meta Tags for Link Previews -->
+    <meta name="description"
+        content="Expert maritime consultation and training services. Professional ROV training, biofouling management, and underwater sustainment solutions delivered by industry professionals.">
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Consultation & Training - MarineStream™" />
+    <meta property="og:description"
+        content="Expert maritime consultation and training services. Professional ROV training, biofouling management, and underwater sustainment solutions delivered by industry professionals." />
+    <meta property="og:image" content="https://www.marinestream.com.au/assets/socialmedialogo.png" />
+    <meta property="og:url" content="https://www.marinestream.com.au/consultation-training.html" />
+    <meta property="og:type" content="website" />
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Consultation & Training - MarineStream™" />
+    <meta name="twitter:description"
+        content="Expert maritime consultation and training services. Professional ROV training, biofouling management, and underwater sustainment solutions delivered by industry professionals." />
+    <meta name="twitter:image" content="https://www.marinestream.com.au/assets/socialmedialogo.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    
+    <!-- Critical CSS loaded synchronously -->
+    <link rel="stylesheet" href="/styles/style.css">
+    <link rel="stylesheet" href="/styles/hero-framework.css">
+    <link rel="stylesheet" href="/styles/consultation-training.css">
+    <link rel="stylesheet" href="/styles/loading-screen.css">
+    
+    <!-- Non-critical scripts loaded asynchronously -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.7/handlebars.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.1/chart.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/1.5.3/signature_pad.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+    
+    <!-- Critical scripts loaded synchronously -->
+    <script src="../scripts/navigation.js" defer></script>
+    <script src="../scripts/hero-generator.js" defer></script>
+    <script src="../scripts/hero-configs.js" defer></script>
+    <script src="../scripts/hero-framework.js" defer></script>
+    <script src="../scripts/hero-init.js" defer></script>
+    <script src="../scripts/script.js" defer></script>
+    <script src="../scripts/breadcrumb.js" defer></script>
+    <script src="../scripts/quote-system.js" defer></script>
+    <script src="../scripts/consultation-training.js" defer></script>
+    <script src="../scripts/subscribe-modal.js" defer></script>
+    <script src="../scripts/contact-system.js" defer></script>
+    <script src="../scripts/contact-helpers.js" defer></script>
+    
+    <!-- Fallback loading screen handler -->
+    <script>
+        // Fallback to hide loading screen if main script fails
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const loading = document.getElementById('loading');
+                if (loading && !loading.classList.contains('hidden')) {
+                    console.log('Fallback: Hiding loading screen');
+                    loading.classList.add('hidden');
+                    loading.style.display = 'none';
+                    loading.style.opacity = '0';
+                    loading.style.visibility = 'hidden';
+                }
+            }, 2000); // Wait 2 seconds then force hide
+        });
+    </script>
+</head>
+
+<body>
+
+    <!-- Navigation will be generated by navigation.js -->
+    <div id="nav-placeholder"></div>
+
+    <!-- Breadcrumb Navigation -->
+    <div id="breadcrumb-placeholder"></div>
+
+    <!-- Ocean Background -->
+    <div class="ocean-bg">
+        <div class="wave"></div>
+    </div>
+
+    <!-- Hero Section - Generated by hero-init.js -->
+    <section class="ms-hero ms-hero--video" role="banner">
+        <!-- Hero content will be generated by JavaScript -->
+    </section>
+
+    <!-- Main Content -->
+    <div class="consultation-container" id="main-content">
+
+        <!-- Services Grid -->
+        <div class="services-grid" id="services">
+            <!-- ROV Training -->
+            <div class="service-card" id="rov-training">
+                <div class="service-image">
+                    <img src="/assets/consultingTraining/training1.png" alt="ROV Training" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="carousel-placeholder" style="display: none;">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="carousel-auto-scroll-indicator">
+                        <i class="fas fa-play"></i> Auto
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3>ROV Training</h3>
+                    <p class="service-description">We provide expert-led ROV training, available on-site or remotely, to empower your team with the skills needed for efficient operation, piloting, maintenance, and underwater navigation.</p>
+                    <div class="service-features">
+                        <span class="feature-tag">Operation Training</span>
+                        <span class="feature-tag">Piloting Skills</span>
+                        <span class="feature-tag">Maintenance</span>
+                        <span class="feature-tag">Navigation</span>
+                    </div>
+                    <div class="service-price">
+                        <span class="price-range">Contact for a quote</span>
+                        <button class="contact-btn-inline" onclick="openContactModal()" title="Contact Our Team">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                    </div>
+                    <a href="/core-pages/rov-training.html" class="service-learn-more">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Biofouling Management -->
+            <div class="service-card" id="biofouling-management">
+                <div class="service-image">
+                    <img src="/assets/consultingTraining/biofouling1.png" alt="Biofouling Management" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="carousel-placeholder" style="display: none;">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="carousel-auto-scroll-indicator">
+                        <i class="fas fa-play"></i> Auto
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3>Biofouling Management</h3>
+                    <p class="service-description">Whether for an individual vessel or an entire fleet, we develop customised biofouling management plans to ensure compliance and maintain unrestricted navigation. Our services include overseeing all necessary work to keep your operations running smoothly.</p>
+                    <div class="service-features">
+                        <span class="feature-tag">Individual Vessels</span>
+                        <span class="feature-tag">Fleet Management</span>
+                        <span class="feature-tag">Compliance</span>
+                        <span class="feature-tag">Operational Oversight</span>
+                    </div>
+                    <div class="service-price">
+                        <span class="price-range">Contact for a quote</span>
+                        <button class="contact-btn-inline" onclick="openContactModal()" title="Contact Our Team">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                    </div>
+                    <a href="/core-pages/biofouling-management.html" class="service-learn-more">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Underwater Sustainment Management -->
+            <!-- <div class="service-card" id="underwater-sustainment">
+                <div class="service-image">
+                    <img src="/assets/consultingTraining/underwaterSustainment.png" alt="Underwater Sustainment Management" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="carousel-placeholder" style="display: none;">
+                        <i class="fas fa-anchor"></i>
+                    </div>
+                    <div class="carousel-auto-scroll-indicator">
+                        <i class="fas fa-play"></i> Auto
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3>Underwater Sustainment Management</h3>
+                    <p class="service-description">Our all-inclusive management-as-a-service solution handles global in-water sustainment activities. From class surveys and biosecurity clearance to repair works, we provide end-to-end support to keep your underwater assets in peak condition.</p>
+                    <div class="service-features">
+                        <span class="feature-tag">Global Activities</span>
+                        <span class="feature-tag">Class Surveys</span>
+                        <span class="feature-tag">Biosecurity</span>
+                        <span class="feature-tag">End-to-End Support</span>
+                    </div>
+                    <div class="service-price">
+                        <span class="price-range">Contact for a quote</span>
+                        <button class="contact-btn-inline" onclick="openContactModal()" title="Contact Our Team">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                    </div>
+                    <a href="/core-pages/underwater-sustainment.html" class="service-learn-more">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div> -->
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Charting your course...</p>
+        </div>
+    </div>
+
+    <!-- Quote Review Modal -->
+    <div id="quoteReviewModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content quote-review-content">
+            <div class="modal-header quote-review-header">
+                <div class="review-logo">
+                    <img src="/assets/marinestream_logo_blue.png" alt="MarineStream Logo" class="review-logo-img">
+                </div>
+                <button class="modal-close quote-review-close-btn" aria-label="Close modal" onclick="hideQuoteReviewModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body quote-review-body">
+                <div class="quote-review-layout">
+                    <!-- Left Column: Quote Summary -->
+                    <div class="quote-summary-column">
+                        <div class="quote-summary-header">
+                            <div class="review-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <h3 class="review-title">Quote Summary</h3>
+                            <p class="review-subtitle">Quote #<span id="quoteNumberDisplay">MS-2024-001</span></p>
+                        </div>
+                        
+                        <div class="quote-items-section">
+                            <h4>Selected Items</h4>
+                            <div id="quoteItems" class="quote-items">
+                                <!-- Quote items will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <div class="quote-total-section">
+                            <h4>Estimated Total</h4>
+                            <div class="quote-total">
+                                <span id="quoteTotal">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column: Quote Form -->
+                    <div class="quote-form-column">
+                        <div class="quote-form-header">
+                            <h3>Submit Your Quote Request</h3>
+                            <p class="submission-note">Please provide your details to receive a detailed quote and consultation.</p>
+                        </div>
+                        
+                        <form id="quoteSubmissionForm" class="quote-submission-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="quoteName">Full Name *</label>
+                                    <input type="text" id="quoteName" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="quoteCompany">Company *</label>
+                                    <input type="text" id="quoteCompany" name="company" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="quoteEmail">Email Address *</label>
+                                    <input type="email" id="quoteEmail" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="quotePhone">Phone Number</label>
+                                    <input type="tel" id="quotePhone" name="phone">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="quoteRole">Your Role</label>
+                                <select id="quoteRole" name="role">
+                                    <option value="">Select your role</option>
+                                    <option value="Fleet Manager">Fleet Manager</option>
+                                    <option value="Technical Manager">Technical Manager</option>
+                                    <option value="Operations Manager">Operations Manager</option>
+                                    <option value="Marine Superintendent">Marine Superintendent</option>
+                                    <option value="Port Manager">Port Manager</option>
+                                    <option value="Consultant">Consultant</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="quoteMessage">Additional Requirements</label>
+                                <textarea id="quoteMessage" name="message" rows="4" placeholder="Tell us about your specific needs, timeline, or any questions you have..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="quoteConsent" name="consent" required>
+                                    <span class="checkmark"></span>
+                                    I agree to receive communications from MarineStream regarding this quote request.
+                                </label>
+                            </div>
+                            
+                            <div id="quoteError" class="error-message" style="display: none;"></div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="hideQuoteReviewModal()">
+                                    <i class="fas fa-arrow-left"></i>
+                                    <span>Continue Shopping</span>
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i>
+                                    <span>Submit Quote Request</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quote Success Modal -->
+    <div id="quoteSuccessModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content quote-success-content">
+            <div class="modal-header quote-success-header">
+                <div class="success-logo">
+                    <img src="/assets/marinestream_logo_blue.png" alt="MarineStream Logo" class="success-logo-img">
+                </div>
+                <button class="modal-close quote-success-close-btn" aria-label="Close modal" onclick="hideQuoteSuccessModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body quote-success-body">
+                <div class="quote-success-content">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="success-title">Thank You for Your Quote Request!</h3>
+                    <p class="success-description">Your quote request has been successfully submitted. Our team will contact you via phone and email within the next 24 hours with a detailed quote and consultation.</p>
+                    
+                    <div class="success-details">
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Response Time: Within 24 hours</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>Email: mharvey@marinestream.com.au</span>
+                        </div>
+                        <div class="detail-item urgent-contact">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span><strong>Urgent requests:</strong> +61 8 9437 3900</span>
+                        </div>
+                    </div>
+
+                    <div class="success-actions">
+                        <button class="btn btn-primary" onclick="window.location.href='/core-pages/index.html'">
+                            <i class="fas fa-home"></i>
+                            <span>Return to Home</span>
+                        </button>
+                        <button class="btn btn-secondary" onclick="window.location.href='/core-pages/blog.html'">
+                            <i class="fas fa-newspaper"></i>
+                            <span>Read Our Blog</span>
+                        </button>
+                    </div>
+
+                    <div class="success-footer">
+                        <p>Need immediate assistance? Call us now: <strong>+61 (0) 8 9430 0000</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer placeholder - will be populated by footer.js -->
+    <div id="footer-placeholder"></div>
+
+    <script src="../scripts/footer.js"></script>
+</body>
+
+</html>

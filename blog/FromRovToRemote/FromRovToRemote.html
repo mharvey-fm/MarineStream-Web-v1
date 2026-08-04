@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From ROV Controls to Remote Collaboration: My Journey with MarineStream - MarineStream Blog</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon.ico">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+    
+    <link rel="stylesheet" href="../../styles/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .blog-article {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            padding-top: 6rem;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.7;
+            color: #333;
+        }
+        
+        .blog-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 3px solid #ff6600;
+            text-align: center;
+        }
+        
+        .blog-header h1 {
+            font-size: 2.8rem;
+            color: #333;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .blog-meta {
+            color: #666;
+            font-size: 1rem;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+        
+        .blog-content {
+            font-size: 1.1rem;
+            color: #333;
+        }
+        
+        .blog-content h1 {
+            display: none; /* Hide duplicate h1 from markdown */
+        }
+        
+        .blog-content h2 {
+            color: #ff6600;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .blog-content h3 {
+            color: #444;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .blog-content h4 {
+            color: #555;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .blog-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+        
+        .blog-content ul, .blog-content ol {
+            margin: 1.5rem 0;
+            padding-left: 0;
+            list-style: none;
+        }
+        
+        .blog-content ul li {
+            position: relative;
+            margin-bottom: 0.8rem;
+            padding-left: 2rem;
+        }
+        
+        .blog-content ul li::before {
+            content: "▶";
+            color: #ff6600;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        .blog-content ol {
+            counter-reset: item;
+            padding-left: 0;
+        }
+        
+        .blog-content ol li {
+            position: relative;
+            margin-bottom: 0.8rem;
+            padding-left: 2.5rem;
+            counter-increment: item;
+        }
+        
+        .blog-content ol li::before {
+            content: counter(item);
+            background: #ff6600;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            left: 0;
+            top: 0.1rem;
+        }
+        
+        .blog-content blockquote {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            border-left: 4px solid #ff6600;
+            border-radius: 0 8px 8px 0;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: #555;
+            box-shadow: 0 2px 8px rgba(255, 102, 0, 0.1);
+        }
+        
+        .blog-content blockquote p {
+            margin-bottom: 0;
+            font-size: 1.1rem;
+        }
+        
+        .blog-content img {
+            max-width: 100%;
+            height: auto;
+            margin: 2rem auto;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .blog-content em {
+            display: block;
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .blog-content strong {
+            color: #ff6600;
+            font-weight: 600;
+        }
+        
+        .blog-content a {
+            color: #ff6600;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom-color 0.2s ease;
+        }
+        
+        .blog-content a:hover {
+            border-bottom-color: #ff6600;
+        }
+        
+        .blog-content code {
+            background-color: #f8f9fa;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, monospace;
+            font-size: 0.9em;
+            color: #e83e8c;
+        }
+        
+        .blog-content pre {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-left: 4px solid #ff6600;
+        }
+        
+        .blog-content pre code {
+            background: none;
+            padding: 0;
+            color: #333;
+        }
+        
+        /* Callout boxes */
+        .callout {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-left: 4px solid #ff6600;
+            border-radius: 0 8px 8px 0;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .callout.info {
+            background: #e3f2fd;
+            border-left-color: #2196f3;
+        }
+        
+        .callout.warning {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+        }
+        
+        .callout.success {
+            background: #e8f5e8;
+            border-left-color: #4caf50;
+        }
+        
+        /* Author section */
+        .author-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .author-card {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 20px rgba(255, 102, 0, 0.1);
+        }
+        
+        .author-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            float: left;
+            margin-right: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .author-card h3 {
+            color: #ff6600;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .author-contact {
+            clear: both;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 102, 0, 0.2);
+        }
+        
+        .author-contact ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .author-contact li {
+            background: white;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .author-contact li::before {
+            display: none;
+        }
+        
+        /* Subscribe Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+        
+        .modal-close:hover {
+            background: #f0f0f0;
+            color: #ff6600;
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        .subscribe-title {
+            color: #333;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .subscribe-description {
+            color: #666;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .subscribe-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #333;
+        }
+        
+        .benefit-item i {
+            color: #ff6600;
+            width: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #ff6600;
+            box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background: #ff6600;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #e55a00;
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .blog-article {
+                padding: 1rem;
+                padding-top: 8rem;
+            }
+            
+            .blog-header h1 {
+                font-size: 2rem;
+            }
+            
+            .blog-content {
+                font-size: 1rem;
+            }
+            
+            .author-card img {
+                float: none;
+                display: block;
+                margin: 0 auto 1rem auto;
+            }
+            
+            .author-contact ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .modal-content {
+                margin: 1rem;
+                width: calc(100% - 2rem);
+            }
+            
+            .modal-body {
+                padding: 1rem;
+            }
+        }
+        
+        /* Newsletter Signup Section */
+        .newsletter-signup-section {
+            margin-top: 3rem;
+            padding: 2rem 0;
+        }
+        
+        .newsletter-card {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(255, 102, 0, 0.1);
+            border: 1px solid rgba(255, 102, 0, 0.1);
+        }
+        
+        .newsletter-card .newsletter-icon {
+            font-size: 3rem;
+            color: #ff6600;
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .newsletter-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .newsletter-card .btn {
+            font-size: 1.1rem;
+            padding: 15px 30px;
+        }
+    </style>
+</head>
+<body>
+    <div id="navigation-container"></div>
+    <main class="blog-article">
+        <article>
+            <header class="blog-header">
+                <h1>From ROV Controls to Remote Collaboration: My Journey with MarineStream</h1>
+                <div class="blog-meta">Published: September 4, 2025</div>
+            </header>
+            <div class="blog-content">
+                <p><em>Published: September 4, 2025</em></p>
+<blockquote>
+<p><em>Nine months ago, I stepped into the marine industry with little practical experience but  willingness to learn. From filtration systems to ROV operations, here&#39;s how MarineStream transformed my understanding of what&#39;s possible in marine technology.</em></p>
+</blockquote>
+<p>Growing up in Perth, I was always drawn to the ocean. Whether it was through boating, exploring the coastline, or observing marine life, that natural curiosity slowly evolved into a deep passion for marine systems and sustainability. I even took a brief detour into Marine Biology studies, which only intensified my interest in how we interact with and preserve our ocean environments. However, it wasn&#39;t until I joined Franmarine and MarineStream that this passion really found its purpose.</p>
+<p>Just over nine months ago, I stepped into the marine industry with little to no practical experience but with a massive willingness to learn. I had recently completed a Defence Industry Pathways Program traineeship, which gave me my first proper insight into the sector. That experience was a game-changer. It offered me a glimpse into what my future in the marine world could look like and made me determined to take every opportunity that came my way.</p>
+<p><img src="3.JPEG" alt="MarineStream training session">
+<em>Learning the fundamentals of MarineStream during my early training days</em></p>
+<p>At Franmarine, I was fortunate to begin working alongside industry professionals, from commercial divers and project managers to technology specialists and engineers. My initial focus was on our In-Water Hull Cleaning (IWHC) filtration units, which quickly became my area of expertise. I found myself becoming the go-to person for all things filtration-related, and this hands-on experience gave me a real sense of ownership and purpose.</p>
+<p>As I started branching out into our broader technology systems, I found myself becoming increasingly fascinated by two areas: ROV (Remotely Operated Vehicle) operations and the asset management software we power; MarineStream. The combination of both technologies opened my eyes to just how transformative digital systems can be in the marine environment. Not only are they improving operational efficiency, but they&#39;re also paving the way for more sustainable practices in ocean monitoring and maintenance.</p>
+<h2>Taking Control: My First ROV Experience</h2>
+<p>When the opportunity to learn how to operate ROVs came up, I jumped at it, though I&#39;ll admit, I was a bit apprehensive at first. I didn&#39;t know what to expect. Operating underwater robots sounded technical, and I wasn&#39;t sure if I&#39;d pick it up quickly. But thanks to a training session led by our ROV Manager, who has an extensive background in the field, my fears were quickly put to rest.</p>
+<p>The session walked me through everything: from setup and pack-down to the actual control interface. To my surprise, the controls were more intuitive than I expected. Using a simple hand controller, I was navigating these machines underwater in no time. There was something oddly satisfying about piloting a robot beneath the waves and seeing the marine world from its perspective.</p>
+<p><img src="1.jpg" alt="ROV operations team">
+<em>Working alongside the experienced ROV operations team during my first hands-on training</em></p>
+<p>Since that first session, I&#39;ve been involved in multiple ROV jobs, ranging from mooring inspections to hull condition assessments and biofouling surveys. I&#39;ve also worked with our tech team to help maintain these ROVs, which is crucial because they often endure incredibly harsh underwater conditions. It&#39;s given me a real appreciation for both the capability and the fragility of marine tech.</p>
+<h2>Diving Into MarineStream</h2>
+<p>Around the same time, I was introduced to MarineStream, our all-in-one asset management and reporting software. As someone who picks up new technology quickly, I was genuinely excited to explore its capabilities. Even though it&#39;s a powerful platform with a lot of moving parts, I found myself navigating it with ease. The more I used it, the more I appreciated how intuitive and well-designed it really is. It didn&#39;t take long before I was confidently using MarineStream to manage assets, log operations, and streamline reporting across multiple projects.</p>
+<p>MarineStream allows us to manage assets and record operations in real time. You can capture both quantitative data (like temperature, depths, or positioning) and qualitative observations (like biofouling levels or hull damage) all within the same interface. One of the most impressive features is the ability to communicate with stakeholders and other team members directly within the job dashboard, live, as the operation unfolds.</p>
+<p><img src="2.jpg" alt="MarineStream inspection interface">
+<em>The MarineStream platform in action during a hull inspection, showing real-time data capture and collaboration features</em></p>
+<p>But perhaps the most revolutionary aspect is its integration with ROV operations. You can remotely control or monitor an ROV and capture all footage, notes, and insights directly into the MarineStream platform, even if you&#39;re nowhere near the site.</p>
+<h2>My First Remote MarineStream Job</h2>
+<p>That leads me to one of the most exciting experiences I&#39;ve had so far: my first remote MarineStream job.</p>
+<p>I was sitting in my home office in Perth, coffee in hand, when I received an email invite to join a live job happening in Sydney. The task was a biofouling inspection under the hull of a large vessel, and the ROV operator on-site was someone from our NSW team. With one click, I was dialled in and watching the operation unfold in real time through MarineStream.</p>
+<p><img src="ab412fb3-8579-42fa-a4f9-8b50bfb36774.jpg" alt="Remote collaboration workspace">
+<em>My home office setup during the remote MarineStream job - connecting Perth to Sydney in real-time</em></p>
+<p>What blew me away was the interactivity. As the ROV operator navigated different sections of the vessel, I followed along using the digital twin inside the MarineStream platform. I was capturing live screenshots of what the ROV was seeing, taking condition notes, and even chatting with the operator in real time about what we were observing. It genuinely felt like I was on-site, despite being thousands of kilometres away.</p>
+<p>Once the job wrapped up, after just under three hours, we collaboratively reviewed the data, selected the best images for the report, and finalised our notes. A comprehensive inspection report was generated on the spot, complete with timestamps, annotated photos, and contextual commentary from team members on opposite sides of the country.</p>
+<p><img src="Image.jpg" alt="Marine inspection results">
+<em>Training the team to use our industrial filtration systems</em></p>
+<p>I stepped away from my desk in awe. The entire experience felt futuristic. The fact that I could contribute meaningfully to a marine inspection from a completely different state not only shows how powerful MarineStream is but also what the future of this industry might look like.</p>
+<h2>Looking Forward</h2>
+<p>Reflecting on the past few months, I&#39;m proud of how far I&#39;ve come. From being a trainee with minimal industry knowledge to now driving ROVs, running high-tech filtration systems, and collaborating on remote inspections. It&#39;s been a wild ride. More importantly, it&#39;s made me optimistic about the future of the marine industry.</p>
+<p>With tools like MarineStream and a growing focus on tech-driven sustainability, I genuinely believe we&#39;re heading toward a smarter, cleaner, and more collaborative marine environment. And I&#39;m excited to be part of that journey both above and below the waterline.</p>
+<blockquote>
+<p><strong>The future of marine operations isn&#39;t just about better technology—it&#39;s about breaking down geographical barriers and enabling expertise to flow wherever it&#39;s needed most.</strong></p>
+</blockquote>
+<hr>
+<h2>About the Author</h2>
+<p><img src="../../assets/meetTeam/kyden.jpg" alt="Kyden - Marine Technology Specialist"></p>
+<p><strong>Kyden</strong> is a Marine Technology Specialist at Franmarine and MarineStream, where he focuses on ROV operations, filtration systems, and remote collaboration technologies. After completing the Defence Industry Pathways Program, Kyden has quickly established himself as a key contributor to underwater inspection and asset management operations.</p>
+<p>Based in Perth, Western Australia, Kyden combines his passion for marine sustainability with hands-on technical expertise, helping to push the boundaries of what&#39;s possible in remote marine operations.</p>
+<p><strong>Skills:</strong> ROV Operations • Filtration Systems • Remote Collaboration • Asset Management</p>
+<p><strong>Connect with Kyden:</strong></p>
+<ul>
+<li>📧 <a href="mailto:kyden@franmarine.com.au">kyden@franmarine.com.au</a></li>
+<li>🔗 <a href="https://www.linkedin.com/company/marinetream/posts/?feedView=all">LinkedIn</a></li>
+<li>👥 <a href="/core-pages/meet-the-team.html">Meet the Full Team</a></li>
+</ul>
+<hr>
+<p><em>Published by MarineStream - Advanced Underwater Asset Management Solutions</em></p>
+
+            </div>
+            
+            <!-- Newsletter Signup Section -->
+        </article>
+    </main>
+    <div id="footer-container"></div>
+    
+    <script src="../../scripts/navigation.js"></script>
+    <script src="../../scripts/footer.js"></script>
+    <script src="../../scripts/subscribe-modal.js"></script>
+</body>
+</html>

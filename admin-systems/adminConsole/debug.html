@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Console Debug</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon.ico">
+    <link rel="manifest" href="/assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+    
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        .section { margin: 20px 0; padding: 10px; border: 1px solid #ccc; }
+        .error { color: red; }
+        .success { color: green; }
+        pre { background: #f5f5f5; padding: 10px; overflow: auto; }
+    </style>
+</head>
+<body>
+    <h1>Admin Console Debug</h1>
+    
+    <div class="section">
+        <h2>Test API Endpoints</h2>
+        <button onclick="testSubscriptions()">Test Subscriptions API</button>
+        <button onclick="testQuotes()">Test Quotes API</button>
+        <div id="api-results"></div>
+    </div>
+
+    <div class="section">
+        <h2>Console Log</h2>
+        <div id="console-log"></div>
+    </div>
+
+    <script>
+        const resultsDiv = document.getElementById('api-results');
+        const consoleDiv = document.getElementById('console-log');
+        
+        // Override console.log to capture messages
+        const originalLog = console.log;
+        const originalError = console.error;
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            logToDiv('LOG: ' + args.join(' '), 'success');
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            logToDiv('ERROR: ' + args.join(' '), 'error');
+        };
+        
+        function logToDiv(message, className) {
+            const div = document.createElement('div');
+            div.className = className;
+            div.textContent = new Date().toLocaleTimeString() + ' - ' + message;
+            consoleDiv.appendChild(div);
+        }
+        
+        async function testSubscriptions() {
+            resultsDiv.innerHTML = '<p>Testing subscriptions API...</p>';
+            try {
+                console.log('Fetching subscriptions from /api/export');
+                const response = await fetch('/api/export');
+                console.log('Response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('Subscriptions data:', data);
+                
+                resultsDiv.innerHTML = `
+                    <h3>Subscriptions API Result:</h3>
+                    <p class="success">✓ Success: ${data.count} subscriptions found</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                console.error('Subscriptions API error:', error);
+                resultsDiv.innerHTML = `
+                    <h3>Subscriptions API Result:</h3>
+                    <p class="error">✗ Error: ${error.message}</p>
+                `;
+            }
+        }
+        
+        async function testQuotes() {
+            resultsDiv.innerHTML = '<p>Testing quotes API...</p>';
+            try {
+                console.log('Fetching quotes from /api/quotes');
+                const response = await fetch('/api/quotes');
+                console.log('Response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('Quotes data:', data);
+                
+                resultsDiv.innerHTML = `
+                    <h3>Quotes API Result:</h3>
+                    <p class="success">✓ Success: ${data.count} quotes found</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                console.error('Quotes API error:', error);
+                resultsDiv.innerHTML = `
+                    <h3>Quotes API Result:</h3>
+                    <p class="error">✗ Error: ${error.message}</p>
+                `;
+            }
+        }
+        
+        // Test on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Debug page loaded successfully');
+            console.log('Current URL:', window.location.href);
+            console.log('Testing both APIs automatically...');
+            
+            setTimeout(() => {
+                testSubscriptions();
+            }, 1000);
+            
+            setTimeout(() => {
+                testQuotes();
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

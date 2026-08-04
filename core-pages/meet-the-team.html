@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="orange">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet the Team - MarineStream™</title>
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/assets/marinestream_logo_white.png" as="image">
+    <link rel="preload" href="/styles/style.css" as="style">
+    <link rel="preload" href="./script.js" as="script">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon.ico">
+    <link rel="manifest" href="/assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Meta Tags for Link Previews -->
+    <meta name="description"
+        content="Meet the MarineStream™ team - Experts in biofouling management, ROV technology, and maritime innovation leading the future of underwater asset management.">
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Meet the Team - MarineStream™" />
+    <meta property="og:description"
+        content="Meet the experts behind MarineStream™ - Our team of maritime professionals driving innovation in biofouling management and underwater technology." />
+    <meta property="og:image" content="https://www.marinestream.com.au/assets/socialmedialogo.png" />
+    <meta property="og:url" content="https://www.marinestream.com.au/meet-the-team.html" />
+    <meta property="og:type" content="website" />
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Meet the Team - MarineStream™" />
+    <meta name="twitter:description"
+        content="Meet the experts behind MarineStream™ - Our team of maritime professionals driving innovation." />
+    <meta name="twitter:image" content="https://www.marinestream.com.au/assets/socialmedialogo.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    
+    <!-- Critical CSS loaded synchronously -->
+    <link rel="stylesheet" href="/styles/style.css">
+    <link rel="stylesheet" href="/styles/hero-framework.css">
+    <link rel="stylesheet" href="/styles/loading-screen.css">
+    
+    <!-- Non-critical scripts loaded asynchronously -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Critical scripts loaded synchronously -->
+    <script src="../scripts/navigation.js" defer></script>
+    <script src="../scripts/hero-generator.js" defer></script>
+    <script src="../scripts/hero-configs.js" defer></script>
+    <script src="../scripts/hero-framework.js" defer></script>
+    <script src="../scripts/hero-init.js" defer></script>
+    <script src="./script.js" defer></script>
+    <script src="../scripts/footer.js" defer></script>
+    <script src="../scripts/subscribe-modal.js" defer></script>
+    <script src="../scripts/quote-system.js" defer></script>
+    
+    <style>
+        /* Team-specific styles - Enhanced Modern Design */
+        .team-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 40%, var(--accent-color) 100%);
+            padding: var(--space-xl) 0 var(--space-2xl) 0;
+            position: relative;
+            overflow: hidden;
+            min-height: 55vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Removed decorative pseudo-elements for clean video background */
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        @keyframes morph {
+            0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+            75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+        }
+        
+        .team-hero-container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3xl);
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+        
+        .team-hero-content {
+            text-align: left;
+        }
+        
+        .team-hero h1 {
+            color: var(--text-on-dark);
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: var(--font-extrabold);
+            margin-bottom: var(--space-lg);
+            letter-spacing: var(--tracking-tight);
+            line-height: var(--leading-tight);
+            position: relative;
+        }
+        
+        .team-hero h1 .highlight {
+            color: var(--accent-color);
+            position: relative;
+        }
+        
+        .team-hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-color);
+            transform: scaleX(0);
+            animation: underlineExpand 2s ease-out 0.5s forwards;
+        }
+        
+        @keyframes underlineExpand {
+            to { transform: scaleX(1); }
+        }
+        
+        .team-hero-subtitle {
+            font-size: var(--text-xl);
+            color: rgba(255, 255, 255, 0.9);
+            line-height: var(--leading-relaxed);
+            margin-bottom: var(--space-2xl);
+            font-weight: var(--font-normal);
+        }
+        
+        .team-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+            margin-top: var(--space-xl);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: var(--space-lg);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .stat-number {
+            font-size: var(--text-4xl);
+            font-weight: var(--font-extrabold);
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .stat-label {
+            font-size: var(--text-sm);
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: var(--tracking-wide);
+            font-weight: var(--font-medium);
+        }
+        
+        .team-hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-shape {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: morphHero 10s ease-in-out infinite;
+        }
+        
+        @keyframes morphHero {
+            0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            20% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+            40% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+            60% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+            80% { border-radius: 70% 30% 45% 55% / 30% 70% 30% 70%; }
+        }
+        
+        .hero-icon {
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.8);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        
+        .floating-elements {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        
+        .floating-element {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: floatRandom 8s linear infinite;
+        }
+        
+        .floating-element:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { top: 60%; left: 20%; animation-delay: 2s; }
+        .floating-element:nth-child(3) { top: 80%; left: 80%; animation-delay: 4s; }
+        .floating-element:nth-child(4) { top: 30%; left: 90%; animation-delay: 6s; }
+        
+        @keyframes floatRandom {
+            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.6; }
+            25% { transform: translateY(-20px) translateX(10px); opacity: 1; }
+            50% { transform: translateY(0px) translateX(-15px); opacity: 0.8; }
+            75% { transform: translateY(15px) translateX(5px); opacity: 0.9; }
+        }
+        
+        .team-section {
+            padding: var(--space-3xl) 0;
+            position: relative;
+        }
+        
+        .leadership-team {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+        
+        .technical-team {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-md);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--accent-light));
+            border-radius: 2px;
+        }
+        
+        .section-description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-xl);
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Center grids with fewer items */
+        .team-grid .team-member-card:only-child {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .team-member-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1), 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .team-member-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--accent-light));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .team-member-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15), 0 8px 20px rgba(0,0,0,0.1);
+            border-color: var(--accent-color);
+        }
+        
+        .team-member-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .team-member-image {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-dark) 50%, var(--accent-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .team-member-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            z-index: 1;
+        }
+        
+        .team-member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center center;
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
+        }
+        
+        .team-member-card:hover .team-member-image img {
+            filter: grayscale(0%);
+        }
+        
+        .team-member-image i {
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+            position: relative;
+        }
+        
+        .team-member-card:hover .team-member-image i {
+            transform: scale(1.15) rotate(5deg);
+            color: rgba(255, 255, 255, 1);
+        }
+        
+        .team-member-content {
+            padding: var(--space-xl);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, rgba(255,255,255,0.02) 100%);
+        }
+        
+        .team-member-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-sm);
+            line-height: 1.2;
+        }
+        
+        .team-member-role {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .team-member-bio {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: var(--space-lg);
+            font-size: 0.95rem;
+            flex: 1;
+        }
+        
+        .team-member-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .skill-tag {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .skill-tag:hover {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-light) 100%);
+            color: var(--text-on-accent);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .team-member-social {
+            display: flex;
+            gap: var(--space-md);
+            margin-top: auto;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border-radius: var(--radius-full);
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .social-link:hover {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-light) 100%);
+            color: var(--text-on-accent);
+            transform: translateY(-3px) scale(1.1);
+            border-color: var(--accent-color);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        /* Enhanced CTA Section */
+        .cta-section {
+            padding: var(--space-3xl) 0;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-dark) 50%, var(--accent-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('./assets/heroBackGround.JPG') center/cover;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        
+        .cta-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-content h2 {
+            color: var(--text-on-dark);
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            margin-bottom: var(--space-lg);
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .cta-content p {
+            color: var(--text-on-dark);
+            font-size: 1.2rem;
+            margin-bottom: var(--space-xl);
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: var(--space-lg);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-buttons .btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: var(--radius-lg);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .cta-buttons .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 767px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+                max-width: 100%;
+                padding: 0 var(--space-md);
+            }
+            
+            .team-member-image {
+                height: 280px;
+            }
+            
+            /* Ensure image container has proper background when image doesn't fill */
+            .team-member-image {
+                background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-dark) 50%, var(--accent-light) 100%) !important;
+            }
+            
+            .team-member-content {
+                padding: var(--space-lg);
+            }
+            
+            .team-member-name {
+                font-size: 1.4rem;
+            }
+            
+            .team-member-role {
+                font-size: 1rem;
+            }
+            
+            .team-member-bio {
+                font-size: 0.9rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            /* Hero responsive styles */
+            .team-hero {
+                min-height: 70vh;
+                padding: var(--space-lg) 0;
+            }
+            
+            .team-hero-container {
+                grid-template-columns: 1fr;
+                gap: var(--space-2xl);
+                text-align: center;
+                padding: 0 var(--space-md);
+            }
+            
+            .team-hero-content {
+                text-align: center;
+                order: 2;
+            }
+            
+            .team-hero-visual {
+                order: 1;
+            }
+            
+            .hero-shape {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .hero-icon {
+                font-size: 6rem;
+            }
+            
+            .team-stats {
+                grid-template-columns: 1fr;
+                gap: var(--space-md);
+                max-width: 300px;
+                margin: var(--space-xl) auto 0;
+            }
+            
+            .stat-item {
+                padding: var(--space-md);
+            }
+            
+            .stat-number {
+                font-size: var(--text-3xl);
+            }
+        }
+        
+        /* Extra small mobile devices */
+        @media (max-width: 480px) {
+            .team-member-image {
+                height: 240px;
+            }
+        }
+        
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .team-grid {
+                grid-template-columns: repeat(2, minmax(300px, 400px));
+                max-width: 900px;
+                justify-content: center;
+            }
+            
+            /* Hero tablet styles */
+            .team-hero {
+                min-height: 60vh;
+            }
+            
+            .team-hero-container {
+                gap: var(--space-2xl);
+                padding: 0 var(--space-md);
+            }
+            
+            .hero-shape {
+                width: 350px;
+                height: 350px;
+            }
+            
+            .hero-icon {
+                font-size: 7rem;
+            }
+            
+            .team-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--space-md);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .team-grid {
+                grid-template-columns: repeat(2, minmax(350px, 450px));
+                max-width: 1000px;
+                justify-content: center;
+            }
+        }
+        
+        @media (min-width: 1440px) {
+            /* On very large screens, allow slightly larger cards but keep centered */
+            .team-grid {
+                max-width: 1100px;
+                grid-template-columns: repeat(2, minmax(400px, 500px));
+            }
+        }
+        
+        /* Animation classes for scroll reveal */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation will be generated by navigation.js -->
+    <div id="nav-placeholder"></div>
+
+    <main>
+        <!-- Hero Section - Generated by hero-init.js -->
+        <section class="ms-hero ms-hero--video team-hero" role="banner">
+            <!-- Hero content will be generated by JavaScript -->
+        </section>
+
+        <!-- Leadership Team Section -->
+        <section id="leadership-team" class="team-section leadership-team">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Leadership Team</h2>
+                    <p class="section-description">
+                        Our leadership team brings decades of combined experience in maritime operations, 
+                        technology innovation, and business management.
+                    </p>
+                </div>
+
+                <div class="team-grid">
+                    <!-- CEO -->
+                    <div id="adam-falconer-west" class="team-member-card">
+                        <div class="team-member-image">
+                            <img src="/assets/meetTeam/adam.jpg" alt="Adam Falconer West - CEO">
+                        </div>
+                        <div class="team-member-content">
+                            <h3 class="team-member-name">Adam Falconer West</h3>
+                            <p class="team-member-role">Chief Executive Officer</p>
+                            <p class="team-member-bio">
+                                Adam leads MarineStream's strategic vision and growth as CEO, with over 25 years in maritime operations. He drives innovative underwater asset management, biofouling control, and sustainable practices, securing key contracts like Babcock for the Royal Australian Navy while ensuring regulatory compliance and reducing costs.
+                            </p>
+                            <div class="team-member-skills">
+                                <span class="skill-tag">Strategic Leadership</span>
+                                <span class="skill-tag">Maritime Operations</span>
+                                <span class="skill-tag">Business Development</span>
+                            </div>
+                            <div class="team-member-social">
+                                <a href="https://au.linkedin.com/in/adam-falconer-west-06806785" class="social-link" aria-label="LinkedIn">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="mailto:adam@franmarine.com.au" class="social-link" aria-label="Email">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTO -->
+                    <div id="mathew-harvey" class="team-member-card">
+                        <div class="team-member-image">
+                            <img src="/assets/meetTeam/mat.jpg" alt="Mathew Harvey - CTO">
+                        </div>
+                        <div class="team-member-content">
+                            <h3 class="team-member-name">Mathew Harvey</h3>
+                            <p class="team-member-role">Chief Technology Officer</p>
+                            <p class="team-member-bio">
+                                Mathew leads technology innovation at MarineStream, specialising in software and marine science. A former scientific diver with 15+ years in marine consulting, he was instrumental in the development of the MarineStream platform for biofouling management, integrating blockchain for compliant, data-driven underwater solutions.
+                            </p>
+                            <div class="team-member-skills">
+                                <span class="skill-tag">Software Development</span>
+                                <span class="skill-tag">Marine Science</span>
+                                <span class="skill-tag">AI & Machine Learning</span>
+                            </div>
+                            <div class="team-member-social">
+                                <a href="https://au.linkedin.com/in/mathew-harvey" class="social-link" aria-label="LinkedIn">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="mailto:mharvey@marinestream.com.au" class="social-link" aria-label="Email">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Team Section -->
+        <section id="technical-team" class="team-section technical-team">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Technical Team</h2>
+                    <p class="section-description">
+                        Our technical experts ensure seamless operations, from ROV deployment to software development, 
+                        delivering excellence in every aspect of our service.
+                    </p>
+                </div>
+
+                <div class="team-grid">
+                    <!-- ROV Manager -->
+                    <div id="marc-green" class="team-member-card">
+                        <div class="team-member-image">
+                            <img src="/assets/meetTeam/marc.jpg" alt="Marc Green - ROV Manager">
+                        </div>
+                        <div class="team-member-content">
+                            <h3 class="team-member-name">Marc Green</h3>
+                            <p class="team-member-role">ROV Manager</p>
+                            <p class="team-member-bio">
+                                Marc oversees Franmarine's ROV fleet with extensive experience in underwater robotics and operations. As a marine biologist and IMS Inspector, he leads inspections and cleaning using Deep Trekker ROVs for subsea hulls, UWILD surveys, and biofouling management in challenging port environments, enhancing efficiency and safety while reducing diver risks.
+                            </p>
+                            <div class="team-member-skills">
+                                <span class="skill-tag">ROV Operations</span>
+                                <span class="skill-tag">Underwater Inspection</span>
+                                <span class="skill-tag">Technical Training</span>
+                            </div>
+                            <div class="team-member-social">
+                                <a href="https://www.linkedin.com/company/franmarine" class="social-link" aria-label="LinkedIn">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="mailto:marc@franmarine.com.au" class="social-link" aria-label="Email">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ROV Technician and Pilot -->
+                    <div id="kyden-bradley" class="team-member-card">
+                        <div class="team-member-image">
+                            <img src="/assets/meetTeam/kyden.jpg" alt="Kyden Bradley">
+                        </div>
+                        <div class="team-member-content">
+                            <h3 class="team-member-name">Kyden Bradley</h3>
+                            <p class="team-member-role">ROV Technician and Pilot</p>
+                            <p class="team-member-bio">
+                                Kyden combines technical expertise with piloting skills at Franmarine's workshop, delivering exceptional underwater operations. Trained at South Metropolitan TAFE and supported through the Defence Industry Pathways Program, he coordinates maintenance and deployments for ROV missions, maximizing efficiency and safety in biofouling and inspection projects.
+                            </p>
+                            <div class="team-member-skills">
+                                <span class="skill-tag">ROV Piloting</span>
+                                <span class="skill-tag">Technical Maintenance</span>
+                                <span class="skill-tag">Operational Safety</span>
+                            </div>
+                            <div class="team-member-social">
+                                <a href="https://www.linkedin.com/in/kyden-bradley/" class="social-link" aria-label="LinkedIn">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="mailto:kyden@franmarine.com.au" class="social-link" aria-label="Email">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+                 <!-- Join Our Team CTA -->
+         <section class="cta-section">
+             <div class="container">
+                 <div class="cta-content">
+                     <h2>Join Our Growing Team</h2>
+                     <p>
+                         We're always looking for talented individuals who share our passion for maritime innovation 
+                         and environmental sustainability. Explore opportunities to make a difference with MarineStream.
+                     </p>
+                     <div class="cta-buttons">
+                         <a href="./index.html#contact" class="btn btn-primary" style="background: var(--bg-white); color: var(--accent-color);">
+                             <i class="fas fa-briefcase"></i>
+                             View Careers
+                         </a>
+                         <a href="./index.html#contact" class="btn btn-outline" style="border-color: var(--bg-white); color: var(--bg-white);">
+                             <i class="fas fa-envelope"></i>
+                             Contact HR
+                         </a>
+                     </div>
+                 </div>
+             </div>
+         </section>
+    </main>
+
+    <!-- Footer placeholder - will be populated by footer.js -->
+    <div id="footer-placeholder"></div>
+    
+         <!-- Enhanced Team Page Scripts -->
+     <script>
+         
+         // Scroll reveal animations
+         document.addEventListener('DOMContentLoaded', function() {
+             const observerOptions = {
+                 threshold: 0.1,
+                 rootMargin: '0px 0px -50px 0px'
+             };
+             
+             const observer = new IntersectionObserver((entries) => {
+                 entries.forEach(entry => {
+                     if (entry.isIntersecting) {
+                         entry.target.classList.add('visible');
+                     }
+                 });
+             }, observerOptions);
+             
+             // Observe all team cards and sections
+             document.querySelectorAll('.team-member-card, .section-header').forEach(el => {
+                 el.classList.add('fade-in-up');
+                 observer.observe(el);
+             });
+             
+             // Add staggered animation to team cards
+             document.querySelectorAll('.team-member-card').forEach((card, index) => {
+                 card.style.transitionDelay = `${index * 0.1}s`;
+             });
+         });
+         
+         // Smooth scroll for anchor links
+         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+             anchor.addEventListener('click', function (e) {
+                 e.preventDefault();
+                 const target = document.querySelector(this.getAttribute('href'));
+                 if (target) {
+                     target.scrollIntoView({
+                         behavior: 'smooth',
+                         block: 'start'
+                     });
+                 }
+             });
+         });
+     </script>
+</body>
+
+</html>

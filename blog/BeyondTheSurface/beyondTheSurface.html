@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond the Surface: What Real Environmental Stewardship Looks Like - MarineStream Blog</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon.ico">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+    
+    <link rel="stylesheet" href="../../styles/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .blog-article {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            padding-top: 6rem;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.7;
+            color: #333;
+        }
+        
+        .blog-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 3px solid #ff6600;
+            text-align: center;
+        }
+        
+        .blog-header h1 {
+            font-size: 2.8rem;
+            color: #333;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .blog-meta {
+            color: #666;
+            font-size: 1rem;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+        
+        .blog-content {
+            font-size: 1.1rem;
+            color: #333;
+        }
+        
+        .blog-content h1 {
+            display: none; /* Hide duplicate h1 from markdown */
+        }
+        
+        .blog-content h2 {
+            color: #ff6600;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .blog-content h3 {
+            color: #444;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .blog-content h4 {
+            color: #555;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .blog-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+        
+        .blog-content ul, .blog-content ol {
+            margin: 1.5rem 0;
+            padding-left: 0;
+            list-style: none;
+        }
+        
+        .blog-content ul li {
+            position: relative;
+            margin-bottom: 0.8rem;
+            padding-left: 2rem;
+        }
+        
+        .blog-content ul li::before {
+            content: "▶";
+            color: #ff6600;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        .blog-content ol {
+            counter-reset: item;
+            padding-left: 0;
+        }
+        
+        .blog-content ol li {
+            position: relative;
+            margin-bottom: 0.8rem;
+            padding-left: 2.5rem;
+            counter-increment: item;
+        }
+        
+        .blog-content ol li::before {
+            content: counter(item);
+            background: #ff6600;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            left: 0;
+            top: 0.1rem;
+        }
+        
+        .blog-content blockquote {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            border-left: 4px solid #ff6600;
+            border-radius: 0 8px 8px 0;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: #555;
+            box-shadow: 0 2px 8px rgba(255, 102, 0, 0.1);
+        }
+        
+        .blog-content blockquote p {
+            margin-bottom: 0;
+            font-size: 1.1rem;
+        }
+        
+        .blog-content img {
+            max-width: 100%;
+            height: auto;
+            margin: 2rem auto;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .blog-content em {
+            display: block;
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .blog-content strong {
+            color: #ff6600;
+            font-weight: 600;
+        }
+        
+        .blog-content a {
+            color: #ff6600;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom-color 0.2s ease;
+        }
+        
+        .blog-content a:hover {
+            border-bottom-color: #ff6600;
+        }
+        
+        .blog-content code {
+            background-color: #f8f9fa;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, monospace;
+            font-size: 0.9em;
+            color: #e83e8c;
+        }
+        
+        .blog-content pre {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-left: 4px solid #ff6600;
+        }
+        
+        .blog-content pre code {
+            background: none;
+            padding: 0;
+            color: #333;
+        }
+        
+        /* Callout boxes */
+        .callout {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-left: 4px solid #ff6600;
+            border-radius: 0 8px 8px 0;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .callout.info {
+            background: #e3f2fd;
+            border-left-color: #2196f3;
+        }
+        
+        .callout.warning {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+        }
+        
+        .callout.success {
+            background: #e8f5e8;
+            border-left-color: #4caf50;
+        }
+        
+        /* Author section */
+        .author-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .author-card {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 20px rgba(255, 102, 0, 0.1);
+        }
+        
+        .author-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            float: left;
+            margin-right: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .author-card h3 {
+            color: #ff6600;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .author-contact {
+            clear: both;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 102, 0, 0.2);
+        }
+        
+        .author-contact ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .author-contact li {
+            background: white;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .author-contact li::before {
+            display: none;
+        }
+        
+        /* Subscribe Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+        
+        .modal-close:hover {
+            background: #f0f0f0;
+            color: #ff6600;
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        .subscribe-title {
+            color: #333;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .subscribe-description {
+            color: #666;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .subscribe-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #333;
+        }
+        
+        .benefit-item i {
+            color: #ff6600;
+            width: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #ff6600;
+            box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background: #ff6600;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #e55a00;
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .blog-article {
+                padding: 1rem;
+                padding-top: 8rem;
+            }
+            
+            .blog-header h1 {
+                font-size: 2rem;
+            }
+            
+            .blog-content {
+                font-size: 1rem;
+            }
+            
+            .author-card img {
+                float: none;
+                display: block;
+                margin: 0 auto 1rem auto;
+            }
+            
+            .author-contact ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .modal-content {
+                margin: 1rem;
+                width: calc(100% - 2rem);
+            }
+            
+            .modal-body {
+                padding: 1rem;
+            }
+        }
+        
+        /* Newsletter Signup Section */
+        .newsletter-signup-section {
+            margin-top: 3rem;
+            padding: 2rem 0;
+        }
+        
+        .newsletter-card {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(255, 102, 0, 0.1);
+            border: 1px solid rgba(255, 102, 0, 0.1);
+        }
+        
+        .newsletter-card .newsletter-icon {
+            font-size: 3rem;
+            color: #ff6600;
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .newsletter-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .newsletter-card .btn {
+            font-size: 1.1rem;
+            padding: 15px 30px;
+        }
+    </style>
+</head>
+<body>
+    <div id="navigation-container"></div>
+    <main class="blog-article">
+        <article>
+            <header class="blog-header">
+                <h1>Beyond the Surface: What Real Environmental Stewardship Looks Like</h1>
+                <div class="blog-meta">Published: September 2025</div>
+            </header>
+            <div class="blog-content">
+                <h1>Beyond the Surface: What Real Environmental Stewardship Looks Like</h1>
+<blockquote>
+<p><em>A journey from recreational diving to ROV operations revealed the industrial-scale efforts protecting our oceans that most people never see.</em></p>
+</blockquote>
+<p>Three years ago, if you&#39;d told me I&#39;d be standing in the pouring rain, surrounded by ROV technicians and commercial diving operations, witnessing industrial-scale environmental protection in action, I would have called you crazy. Coming from a small Canadian town, career possibilities felt like a short menu. The maritime industry, let alone subsea robotics, wasn&#39;t even on my radar.</p>
+<p><img src="IMG_5414.jpg" alt="ROV operations in challenging weather conditions">
+<em>First-hand exposure to ROV operations revealed the dedication required for environmental stewardship at sea</em></p>
+<p>Yet there I was on my first day supporting ROV operations for a biofouling job, experiencing a profound full-circle moment that fundamentally changed my understanding of what environmental stewardship truly means.</p>
+<h2>A Window into the Subsea World</h2>
+<p>Working in <strong>Tobermory, Ontario</strong>—a remote but famous shipwreck diving hub among Canada&#39;s Great Lakes—opened doors I never knew existed. In my role managing recreational dive operations, I was suddenly connecting with professionals from every imaginable industry: SAR tech divers, aerospace engineers, commercial divers representing a spectrum of niche fields—all bound together by their love of diving. </p>
+<p>We supported:</p>
+<ul>
+<li>TV productions</li>
+<li>Canadian military combat dive training  </li>
+<li>Hyperbaric medicine research</li>
+<li>Marine science expeditions</li>
+</ul>
+<p>Each interaction expanded my understanding of what was possible beneath the surface.</p>
+<p><img src="IMG_5408.jpg" alt="Subsea technology and equipment">
+<em>Advanced ROV technology opening new possibilities for underwater operations</em></p>
+<p>But it was my first hands-on exposure to <strong>Deep Trekker ROV technology</strong> that sparked something different. Here was technology with what seemed to be limitless capacity, deeply rooted in enhanced safety and environmental stewardship, quietly revolutionizing global industries. And I wanted in.</p>
+<p>So I made the bold move to <strong>Perth, WA</strong>—one of the world&#39;s largest subsea tech hubs—to knock on doors. Career pivots aren&#39;t easy, especially into technical industries. So when Franmarine called, offering me the opportunity to explore supporting their MarineStream capabilities and connect clients with ROV solutions, it was surreal.</p>
+<h2>The Reality of Industrial-Scale Ocean Protection</h2>
+<p>That first rainy day on site changed everything. While everyone around me flowed through their regular operations, I stood there absorbing what environmental stewardship actually looked like at scale. As someone who cares deeply about our oceans and environment, I try to approach every part of my life with intention—joining beach and ocean cleanups, and making sustainable choices whenever I can. I suddenly realized my understanding had been granular.</p>
+<p><img src="IMG_5375.jpg" alt="Industrial marine operations">
+<em>Witnessing the scale and complexity of industrial environmental protection efforts</em></p>
+<p>That evening, I sat at home looking at everyday items differently: the international food that had crossed oceans, the products shipped from distant ports. For the first time, I began to understand the scope of the massive industrial efforts underway to protect our oceans from invasive species while sustaining global commerce. </p>
+<blockquote>
+<p><strong>The biofouling removal I&#39;d witnessed wasn&#39;t just cleaning—it was preventing ecological disasters that could devastate marine ecosystems and economies.</strong></p>
+</blockquote>
+<h2>Beyond Beach Cleanups: What Real Stewardship Demands</h2>
+<p>Most people don&#39;t get the opportunity at the exposure I did to bring environmental stewardship into scale. It was a wake-up call that environmental protection at this scale isn&#39;t about good intentions—it&#39;s about what happens when <strong>passion, expertise, and technology intersect</strong>.</p>
+<p><img src="IMG_5461.jpg" alt="Technical operations team at work">
+<em>Skilled operations teams are the backbone of effective environmental stewardship</em></p>
+<p><strong>Technology can&#39;t solve the issues—it takes real people.</strong> While innovative technology can certainly support environmental efforts, it takes industry experts and skilled operations teams to make it happen. This amazing technology is used as a tool to help optimize efficiency and safety, but can&#39;t do the work without teams of industry leaders paving the way.</p>
+<p>At its core, stewardship is approached with <strong>intention and a focus on prevention</strong>:</p>
+<ul>
+<li><strong>Regular hull inspections</strong> and biofouling removal prevent the spread of invasive species that could cause billions in ecological damage</li>
+<li><strong>In-water asset management</strong> plays a critical role in preventing infrastructure degradation</li>
+<li><strong>Proactive maintenance</strong> prevents ocean pollution and toxic chemical leaching</li>
+<li><strong>Ecosystem protection</strong> maintains the delicate balance of coastal and subsea environments</li>
+</ul>
+<p><img src="IMG_5381.jpg" alt="Marine operations equipment and setup">
+<em>Precision equipment and methodical approaches ensure environmental protection at industrial scale</em></p>
+<p>From offshore wind farms to shipping lanes, environmental stewardship isn&#39;t an add-on—<strong>it&#39;s woven into operational excellence</strong>. Companies like Franmarine and MarineStream don&#39;t just talk about sustainability; they engineer it into every deployment and work with partnered industries to set new benchmarks.</p>
+<h2>The Ocean We Don&#39;t See</h2>
+<p>Next time you enjoy produce from another continent, receive an international package, or flip a switch powered by offshore energy, remember there are entire industries working beneath the waves to ensure those activities don&#39;t come at our ocean&#39;s expense. </p>
+<p><strong>Real environmental stewardship isn&#39;t just about the visible actions</strong>—the beach cleanups and the reusable straws, important as they are. It&#39;s about the massive, coordinated, technologically sophisticated efforts happening in depths most of us will never see.</p>
+<blockquote>
+<p>For those of us privileged to work with subsea technology, every descent carries the responsibility to protect what we access.</p>
+</blockquote>
+<p>It&#39;s <strong>industrial-scale environmental protection</strong> that keeps our oceans functioning, our economies moving, and our marine ecosystems thriving. And it&#39;s happening right now, 24/7, in waters around the globe.</p>
+<hr>
+<p><em>Published by MarineStream - Advanced Underwater Asset Management Solutions</em>&gt;</p>
+
+            </div>
+            
+            <!-- Newsletter Signup Section -->
+        </article>
+    </main>
+    <div id="footer-container"></div>
+    
+    <script src="../../scripts/navigation.js"></script>
+    <script src="../../scripts/footer.js"></script>
+    <script src="../../scripts/subscribe-modal.js"></script>
+</body>
+</html>

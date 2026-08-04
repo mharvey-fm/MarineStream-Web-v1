@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revolutionising Underwater Inspections: How MarineStream Is Changing Fleet Operations - MarineStream Blog</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon.ico">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+    
+    <link rel="stylesheet" href="../../styles/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .blog-article {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            padding-top: 6rem;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.7;
+            color: #333;
+        }
+        
+        .blog-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 3px solid #ff6600;
+            text-align: center;
+        }
+        
+        .blog-header h1 {
+            font-size: 2.8rem;
+            color: #333;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .blog-meta {
+            color: #666;
+            font-size: 1rem;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+        
+        .blog-content {
+            font-size: 1.1rem;
+            color: #333;
+        }
+        
+        .blog-content h1 {
+            display: none; /* Hide duplicate h1 from markdown */
+        }
+        
+        .blog-content h2 {
+            color: #ff6600;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .blog-content h3 {
+            color: #444;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .blog-content h4 {
+            color: #555;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .blog-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+        
+        .blog-content ul, .blog-content ol {
+            margin: 1.5rem 0;
+            padding-left: 0;
+            list-style: none;
+        }
+        
+        .blog-content ul li {
+            position: relative;
+            margin-bottom: 0.8rem;
+            padding-left: 2rem;
+        }
+        
+        .blog-content ul li::before {
+            content: "▶";
+            color: #ff6600;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        .blog-content ol {
+            counter-reset: item;
+            padding-left: 0;
+        }
+        
+        .blog-content ol li {
+            position: relative;
+            margin-bottom: 0.8rem;
+            padding-left: 2.5rem;
+            counter-increment: item;
+        }
+        
+        .blog-content ol li::before {
+            content: counter(item);
+            background: #ff6600;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            left: 0;
+            top: 0.1rem;
+        }
+        
+        .blog-content blockquote {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            border-left: 4px solid #ff6600;
+            border-radius: 0 8px 8px 0;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: #555;
+            box-shadow: 0 2px 8px rgba(255, 102, 0, 0.1);
+        }
+        
+        .blog-content blockquote p {
+            margin-bottom: 0;
+            font-size: 1.1rem;
+        }
+        
+        .blog-content img {
+            max-width: 100%;
+            height: auto;
+            margin: 2rem auto;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .blog-content em {
+            display: block;
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .blog-content strong {
+            color: #ff6600;
+            font-weight: 600;
+        }
+        
+        .blog-content a {
+            color: #ff6600;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom-color 0.2s ease;
+        }
+        
+        .blog-content a:hover {
+            border-bottom-color: #ff6600;
+        }
+        
+        .blog-content code {
+            background-color: #f8f9fa;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, monospace;
+            font-size: 0.9em;
+            color: #e83e8c;
+        }
+        
+        .blog-content pre {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-left: 4px solid #ff6600;
+        }
+        
+        .blog-content pre code {
+            background: none;
+            padding: 0;
+            color: #333;
+        }
+        
+        /* Callout boxes */
+        .callout {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-left: 4px solid #ff6600;
+            border-radius: 0 8px 8px 0;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .callout.info {
+            background: #e3f2fd;
+            border-left-color: #2196f3;
+        }
+        
+        .callout.warning {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+        }
+        
+        .callout.success {
+            background: #e8f5e8;
+            border-left-color: #4caf50;
+        }
+        
+        /* Author section */
+        .author-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .author-card {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 20px rgba(255, 102, 0, 0.1);
+        }
+        
+        .author-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            float: left;
+            margin-right: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .author-card h3 {
+            color: #ff6600;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .author-contact {
+            clear: both;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 102, 0, 0.2);
+        }
+        
+        .author-contact ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .author-contact li {
+            background: white;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .author-contact li::before {
+            display: none;
+        }
+        
+        /* Subscribe Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+        
+        .modal-close:hover {
+            background: #f0f0f0;
+            color: #ff6600;
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        .subscribe-title {
+            color: #333;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .subscribe-description {
+            color: #666;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .subscribe-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #333;
+        }
+        
+        .benefit-item i {
+            color: #ff6600;
+            width: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #ff6600;
+            box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background: #ff6600;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #e55a00;
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .blog-article {
+                padding: 1rem;
+                padding-top: 8rem;
+            }
+            
+            .blog-header h1 {
+                font-size: 2rem;
+            }
+            
+            .blog-content {
+                font-size: 1rem;
+            }
+            
+            .author-card img {
+                float: none;
+                display: block;
+                margin: 0 auto 1rem auto;
+            }
+            
+            .author-contact ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .modal-content {
+                margin: 1rem;
+                width: calc(100% - 2rem);
+            }
+            
+            .modal-body {
+                padding: 1rem;
+            }
+        }
+        
+        /* Newsletter Signup Section */
+        .newsletter-signup-section {
+            margin-top: 3rem;
+            padding: 2rem 0;
+        }
+        
+        .newsletter-card {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(255, 102, 0, 0.1);
+            border: 1px solid rgba(255, 102, 0, 0.1);
+        }
+        
+        .newsletter-card .newsletter-icon {
+            font-size: 3rem;
+            color: #ff6600;
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .newsletter-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .newsletter-card .btn {
+            font-size: 1.1rem;
+            padding: 15px 30px;
+        }
+    </style>
+</head>
+<body>
+    <div id="navigation-container"></div>
+    <main class="blog-article">
+        <article>
+            <header class="blog-header">
+                <h1>Revolutionising Underwater Inspections: How MarineStream Is Changing Fleet Operations</h1>
+                <div class="blog-meta">Published: July 24, 2025</div>
+            </header>
+            <div class="blog-content">
+                <p><em>Published: July 24, 2025</em></p>
+<blockquote>
+<p><em>From port trials to fleet-wide compliance: How cutting-edge ROV technology is making underwater inspections safer, faster, and more reliable.</em></p>
+</blockquote>
+<p>Hull inspections have always been expensive, risky, and time-consuming. Traditional methods—sending divers down in murky port waters or hauling vessels out for drydocking—often fall short when you&#39;re managing entire fleets.</p>
+<p><img src="msTeam.png" alt="MarineStream team preparing for operations">
+<em>The MarineStream team preparing ROV systems for underwater inspection operations</em></p>
+<p>MarineStream recently demonstrated something that could change everything. Working with Fremantle Ports and the Department of Primary Industries, they conducted what&#39;s believed to be the first voluntary assessment against Australia&#39;s proposed Anti-fouling Guidelines—right in port waters where cleaning is normally prohibited.</p>
+<p>The trial used the pilot vessel <em>Paddy Troy</em>, with third-party environmental monitoring from O2 Marine. ROVs performed comprehensive underwater inspections, assessing biofouling and environmental risks in real-time.</p>
+<h2>The Problem with Traditional Inspections</h2>
+<p><strong>Drydocking is becoming impossible.</strong> Limited capacity, massive costs, and vessels out of service for weeks. Meanwhile, sending divers down in poor visibility with outdated equipment creates safety risks and inconsistent results.</p>
+<p><img src="shipDryDock.png" alt="Ship in drydock facility">
+<em>Traditional drydocking: expensive, time-consuming, and increasingly unavailable</em></p>
+<p>The regulatory landscape isn&#39;t helping. Stricter biofouling laws in Australia, Brazil, and New Zealand mean operators need bulletproof compliance documentation. One failed inspection can mean port denials, delays, and massive costs.</p>
+<h2>Enter ROV Technology</h2>
+<p>MarineStream&#39;s solution combines hardware with smart software. Instead of relying solely on divers, they deploy ROVs like the Deep Trekker REVOLUTION and PIVOT systems—equipped with 4K cameras, sonar, and positioning systems.</p>
+<p><img src="marcPilot.png" alt="ROV pilot controlling underwater vehicle">
+<em>Marc piloting an ROV during hull inspection operations</em></p>
+<p>The difference is dramatic. What used to take 8-10 hours now takes 3. Multiple inspections can happen in a single day. And the data quality? Crystal clear, even in murky port conditions.</p>
+<p>&quot;When using ROVs, you remove people from hazards,&quot; explains CEO Adam Falconer-West. &quot;ROVs handle the monotonous, repetitive work while divers focus on specialized tasks that require human expertise.&quot;</p>
+<h2>Real-World Results</h2>
+<p>During the Fremantle Ports project, Mat Harvey and the team completed a comprehensive pre-clean inspection in just 45 minutes. The ROV connected directly to MarineStream&#39;s digital platform, producing detailed reports with photographic evidence—all without putting a single diver in the water.</p>
+<p><img src="matMarcWork.png" alt="Team reviewing ROV footage">
+<em>Mat and Marc analyzing real-time ROV data during inspection operations</em></p>
+<p>The platform streams live video to surveyors and regulators remotely, cutting approval times and reducing costs. Everything is geotagged, timestamped, and stored on blockchain for complete traceability.</p>
+<p><img src="rovPOVProp.png" alt="ROV&#39;s perspective of ship propeller">
+<em>ROV&#39;s eye view: detailed propeller inspection impossible to achieve safely with traditional methods</em></p>
+<h2>Two Types of Inspections, One Solution</h2>
+<p>MarineStream handles both <strong>UWILD</strong> (Underwater Inspections in Lieu of Drydocking) for classification societies and <strong>biofouling assessments</strong> for environmental compliance. Different requirements, but the same efficient approach.</p>
+<p>Classification societies like DNV and ABS need structural integrity data. Environmental authorities want biosecurity compliance. MarineStream&#39;s system delivers both from a single inspection.</p>
+<p><img src="comDiver.png" alt="Commercial diver working underwater">
+<em>Commercial divers still handle specialized tasks while ROVs manage routine inspections</em></p>
+<h2>The Technology Stack</h2>
+<p>The MarineStream platform (app.marinestream.io) integrates with multiple hardware systems:</p>
+<ul>
+<li><strong>ROVs</strong>: Revolution, Pivot, Photon, DTG3</li>
+<li><strong>Crawlers</strong>: Clin Crawler, Vac Max Crawler  </li>
+<li><strong>Filtration</strong>: 5-25 micron systems with UV treatment</li>
+<li><strong>Software</strong>: AI-powered reporting with blockchain compliance tracking</li>
+</ul>
+<p><img src="msScreenShot.png" alt="MarineStream software interface">
+<em>The MarineStream platform showing real-time inspection data and reporting tools</em></p>
+<p>&quot;MarineStream has created a complete framework for end-to-end biofouling management,&quot; notes Serena Brown, Global Business Development Manager at Deep Trekker. &quot;The hardware ensures reliable data capture that supports the entire compliance process.&quot;</p>
+<h2>Scaling Across Fleets</h2>
+<p>For large operators managing dozens of vessels, consistency is everything. MarineStream&#39;s approach standardizes inspections across entire fleets, regardless of location or local regulations.</p>
+<p><img src="matPC.png" alt="Advanced ROV equipment setup">
+<em>Mat configuring ROV systems for multi-vessel fleet inspections</em></p>
+<p>The system works globally. A vessel inspected in Australia uses the same protocols and generates the same quality reports as one inspected in Singapore or Rotterdam. Regulators get familiar documentation formats, and fleet managers get consistent data.</p>
+<p><img src="droneFPA.png" alt="Drone view of port operations">
+<em>Aerial view of port operations showing the scale of modern maritime logistics</em></p>
+<h2>What&#39;s Next</h2>
+<p>As environmental regulations tighten and drydocking capacity shrinks, in-water inspections aren&#39;t just convenient—they&#39;re essential. MarineStream is positioning itself at the center of this shift.</p>
+<p>&quot;Ports face tighter turnaround times and environmental scrutiny,&quot; says Falconer-West. &quot;Our digital platform and hardware integrations make a real difference.&quot;</p>
+<p>The Fremantle Ports trial proved the technology works. Now it&#39;s about scaling up and helping the maritime industry transition to safer, more efficient underwater operations.</p>
+<hr>
+<h2>About MarineStream</h2>
+<p>MarineStream is an Australian marine services provider delivering comprehensive underwater inspection, maintenance, and biofouling solutions. Based in Henderson, Western Australia, they serve defense, port, and commercial operators with over a decade of experience in commercial diving and subsea operations.</p>
+<p><strong>Learn more:</strong> <a href="https://app.marinestream.io">app.marinestream.io</a></p>
+<hr>
+<p><em>Published by MarineStream - Advanced Underwater Asset Management Solutions</em></p>
+
+            </div>
+            
+            <!-- Newsletter Signup Section -->
+        </article>
+    </main>
+    <div id="footer-container"></div>
+    
+    <script src="../../scripts/navigation.js"></script>
+    <script src="../../scripts/footer.js"></script>
+    <script src="../../scripts/subscribe-modal.js"></script>
+</body>
+</html>
